@@ -15,7 +15,9 @@
 #include "nv_rs_wq.h"
 #include "pci_adapter.h"
 
-#if defined(CONFIG_ACPI) && defined(CONFIG_X86)
+/* The EDU guest test module has no NVIDIA ACPI device and does not link the Rust power-state
+ * exports, so it builds the fail-closed fallback below. */
+#if defined(CONFIG_ACPI) && defined(CONFIG_X86) && !defined(NV_RS_PCI_TEST_EDU)
 
 extern void nv_rs_rmapi_node_lock(void);
 extern void nv_rs_rmapi_node_unlock(void);
